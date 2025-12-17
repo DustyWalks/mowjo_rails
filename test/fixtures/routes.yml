@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  route_date: 2025-12-17
+  optimized_path: MyText
+  status: MyString
+
+two:
+  route_date: 2025-12-17
+  optimized_path: MyText
+  status: MyString

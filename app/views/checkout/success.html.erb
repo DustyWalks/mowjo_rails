@@ -1,0 +1,16 @@
+<div class="container" style="text-align: center; padding-top: 50px;">
+  <h1 style="color: #4caf50; font-size: 3rem;">YOU'RE IN.</h1>
+  <p style="font-size: 1.5rem; color: #ccc;">Welcome to the MowJo family.</p>
+  
+  <div style="margin: 40px 0;">
+    <%= link_to "Go To Dashboard", dashboard_path, class: "cta-button" %>
+  </div>
+
+  <div style="margin-top: 60px;">
+    <h3>Tell a Neighbor, Get $50.</h3>
+    <p>Share your unique link:</p>
+    <div style="background: #333; padding: 10px; display: inline-block;">
+      mowjo.com/ref/<%= current_user&.id || 'GUEST' %>
+    </div>
+  </div>
+</div>

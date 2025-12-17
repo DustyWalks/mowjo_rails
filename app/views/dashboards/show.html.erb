@@ -1,0 +1,68 @@
+<div class="container" style="padding-top: 40px;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+    <h1>My Dashboard</h1>
+    <%= button_to "Sign Out", destroy_user_session_path, method: :delete, class: "cta-button", style: "background: #333; font-size: 0.9rem; padding: 10px 20px;" %>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+    
+    <!-- Status Card -->
+    <div style="border: 1px solid #333; padding: 25px; border-radius: 8px; background: #111;">
+      <h2 style="margin-top: 0; color: #888; font-size: 1rem; text-transform: uppercase;">Subscription Status</h2>
+      <% if @subscription %>
+        <div style="font-size: 2.5rem; font-weight: bold; color: #4caf50;">ACTIVE</div>
+        <p style="color: #666;">Plan: <%= @subscription.plan.capitalize %></p>
+        <p style="color: #666;">Next Payment: <%= @subscription.price %>/mo</p>
+        <a href="#" style="font-size: 0.9rem; text-decoration: underline;">Manage Billing</a>
+      <% else %>
+        <div style="font-size: 2.5rem; font-weight: bold; color: #f44336;">INACTIVE</div>
+        <p>No active subscription found.</p>
+        <%= link_to "Subscribe Now", root_path, class: "cta-button", style: "font-size: 1rem; padding: 10px 15px;" %>
+      <% end %>
+    </div>
+
+    <!-- Weather Card -->
+    <div style="border: 1px solid var(--blood-orange); padding: 25px; border-radius: 8px; background: rgba(255, 69, 0, 0.05);">
+        <h2 style="margin-top: 0; color: var(--blood-orange); font-size: 1rem; text-transform: uppercase;">Forecast & Operations</h2>
+        <div style="font-size: 2.5rem; font-weight: bold;"><%= @forecast[:temp] %>°C</div>
+        <p style="font-size: 1.2rem; margin: 5px 0;"><%= @forecast[:condition] %></p>
+        
+        <% if @forecast[:snow_accumulation] > 2 %>
+          <div style="margin-top: 15px; padding: 10px; background: rgba(255, 69, 0, 0.2); border-left: 3px solid var(--blood-orange);">
+            <strong>ALERT:</strong> <%= @forecast[:snow_accumulation] %>cm Snow Expected.<br>
+            <span style="font-size: 0.9rem;">Crews are prepping for deployment at 5AM.</span>
+          </div>
+        <% end %>
+    </div>
+
+  </div>
+
+  <!-- Service History -->
+  <div style="margin-top: 60px;">
+    <h3 style="border-bottom: 1px solid #333; padding-bottom: 10px;">Recent Service Log</h3>
+    <% if @service_logs && @service_logs.any? %>
+      <table style="width: 100%; text-align: left; border-collapse: collapse; margin-top: 20px;">
+        <thead>
+          <tr style="border-bottom: 1px solid #333; color: #888;">
+            <th style="padding: 10px;">Date</th>
+            <th style="padding: 10px;">Type</th>
+            <th style="padding: 10px;">Notes</th>
+            <th style="padding: 10px;">Rating</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @service_logs.each do |log| %>
+            <tr style="border-bottom: 1px solid #222;">
+              <td style="padding: 15px 10px; color: #eee;"><%= log.service_date %></td>
+              <td style="padding: 15px 10px; color: #eee;"><%= log.service_type %></td>
+              <td style="padding: 15px 10px; color: #aaa;"><%= log.notes %></td>
+              <td style="padding: 15px 10px; color: gold;"><%= "★" * (log.rating || 0) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p style="color: #666; font-style: italic; margin-top: 20px;">No service history yet.</p>
+    <% end %>
+  </div>
+</div>

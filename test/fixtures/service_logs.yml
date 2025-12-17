@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  customer: one
+  service_date: 2025-12-17
+  service_type: MyString
+  notes: MyText
+  rating: 1
+
+two:
+  customer: two
+  service_date: 2025-12-17
+  service_type: MyString
+  notes: MyText
+  rating: 1

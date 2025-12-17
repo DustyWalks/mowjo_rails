@@ -1,0 +1,63 @@
+<div class="container" style="text-align: center; padding-top: 50px;">
+  <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px;">
+    NEVER TOUCH A SHOVEL OR MOWER AGAIN.
+  </h1>
+  <h2 style="font-size: 1.8rem; color: #ccc; margin-bottom: 40px; font-weight: 300;">
+    $188/Month Locks In Snow-Free Winters and Weed-Free Summers.<br>
+    Auto-Alerts Ping You at Dawn: "5cm Snow? Route Loaded."
+  </h2>
+
+  <!-- Urgency Banner -->
+  <div style="background: rgba(255, 69, 0, 0.1); border: 1px solid var(--blood-orange); padding: 15px; display: inline-block; margin-bottom: 40px;">
+    <span style="color: var(--blood-orange); font-weight: bold;">⚠️ WINTER BLASTS IN 48 HOURS</span>
+    <span style="margin: 0 10px;">|</span>
+    Only 37 Spots Left for West End Edmonton
+  </div>
+
+  <!-- Pricing / CTA -->
+  <div style="margin-bottom: 60px;">
+    <%= button_to "SUBSCRIBE NOW — $188/MO RISK FREE", 
+        checkout_create_path, 
+        params: { price_id: 'mk_1SdL0J04Y6LIx38QGRnwcwYQ' },
+        class: "cta-button",
+        style: "width: 100%; max-width: 500px;",
+        data: { turbo: false } %>
+    <p style="font-size: 0.9rem; color: #888; margin-top: 10px;">
+      Lock $188 now or pay $238 later. Cancel anytime.
+    </p>
+  </div>
+
+  <!-- Features Grid -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; text-align: left; margin-bottom: 80px;">
+    <div style="border: 1px solid #333; padding: 20px;">
+      <h3 style="color: var(--blood-orange);">❄️ Snow Removal</h3>
+      <p>Zero tolerance. We deploy at 2cm. Walks, driveway, and front steps scraped to pavement. Salt included.</p>
+    </div>
+    <div style="border: 1px solid #333; padding: 20px;">
+      <h3 style="color: var(--blood-orange);">🌱 Lawn Care</h3>
+      <p>Weekly cutting, trimming, and edging. Fertilizer packages included. We watch the weather so you don't have to.</p>
+    </div>
+    <div style="border: 1px solid #333; padding: 20px;">
+      <h3 style="color: var(--blood-orange);">🤖 Auto-Pilot</h3>
+      <p>You get a text at 5AM: "Crew is en route." You sleep in. We handle the rest.</p>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <div style="margin-bottom: 60px;">
+    <h3 style="margin-bottom: 30px;">What Neighbors Are Saying</h3>
+    <div style="font-style: italic; color: #ccc;">
+      "Saved my back. The 5AM text is the best alarm clock I never verify because I know it's done. Beer tastes better when you didn't mow the lawn."
+      <br><br>
+      — Chad, West Edmonton
+    </div>
+  </div>
+  
+  <div style="margin-bottom: 40px;">
+    <% if user_signed_in? %>
+       <%= link_to "Go To Dashboard", dashboard_path, class: "cta-button", style: "background: #333; font-size: 1rem;" %>
+    <% else %>
+       <%= link_to "Client Login", new_user_session_path, style: "color: #666; font-size: 0.9rem;" %>
+    <% end %>
+  </div>
+</div>

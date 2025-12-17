@@ -1,0 +1,61 @@
+<div class="container" style="padding-top: 40px;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+    <h1>Admin Command Center</h1>
+    <%= button_to "Sign Out", destroy_user_session_path, method: :delete, class: "cta-button", style: "background: #333; font-size: 0.9rem; padding: 10px 20px;" %>
+  </div>
+
+  <!-- Metrics -->
+  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 40px;">
+    <div style="background: #111; padding: 20px; border-radius: 5px; border: 1px solid #333;">
+      <h3 style="margin: 0; color: #888; font-size: 0.9rem;">Total Customers</h3>
+      <div style="font-size: 2rem; font-weight: bold;"><%= @customers_count %></div>
+    </div>
+    <div style="background: #111; padding: 20px; border-radius: 5px; border: 1px solid #333;">
+      <h3 style="margin: 0; color: #888; font-size: 0.9rem;">Active Subscriptions</h3>
+      <div style="font-size: 2rem; font-weight: bold; color: #4caf50;"><%= @active_subs %></div>
+    </div>
+    <div style="background: #111; padding: 20px; border-radius: 5px; border: 1px solid #333;">
+      <h3 style="margin: 0; color: #888; font-size: 0.9rem;">MRR (Est)</h3>
+      <div style="font-size: 2rem; font-weight: bold; color: var(--blood-orange);"><%= number_to_currency(@mrr) %></div>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 60px;">
+    <div>
+      <h3 style="color: #ccc;">Subscription Status</h3>
+      <%= pie_chart @subs_by_status, colors: ["#4caf50", "#f44336", "#ff9800"], donut: true %>
+    </div>
+    <div>
+      <h3 style="color: #ccc;">Revenue Growth</h3>
+      <%= line_chart @revenue_over_time, colors: ["#ff4500"] %>
+    </div>
+  </div>
+
+  <!-- Recent Customers -->
+  <div>
+    <h3>Recent Customers</h3>
+    <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+      <thead>
+        <tr style="border-bottom: 2px solid #333; text-align: left;">
+          <th style="padding: 10px;">Name</th>
+          <th style="padding: 10px;">Address</th>
+          <th style="padding: 10px;">Status</th>
+          <th style="padding: 10px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @customers.each do |cust| %>
+          <tr style="border-bottom: 1px solid #222;">
+            <td style="padding: 10px;"><%= cust.name %></td>
+            <td style="padding: 10px; color: #888;"><%= cust.address %></td>
+            <td style="padding: 10px;"><%= cust.sub_status.upcase %></td>
+            <td style="padding: 10px;">
+              <a href="#" style="color: #888; text-decoration: underline;">View</a>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

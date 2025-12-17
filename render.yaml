@@ -1,0 +1,55 @@
+databases:
+  - name: mowjo_db
+    databaseName: mowjo_production
+    user: mowjo_user
+    plan: free # or starter
+
+services:
+  - type: web
+    name: mowjo_rails
+    env: ruby
+    buildCommand: "./bin/render-build.sh"
+    startCommand: "bundle exec puma -C config/puma.rb"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mowjo_db
+          property: connectionString
+      - key: RAILS_MASTER_KEY
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_PUBLISHABLE_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: STRIPE_PRICE_ID
+        sync: false
+      - key: GMAIL_USERNAME
+        sync: false
+      - key: GMAIL_APP_PASSWORD
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+
+  - type: worker
+    name: mowjo_worker
+    env: ruby
+    buildCommand: "bundle install"
+    startCommand: "bundle exec sidekiq"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mowjo_db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: mowjo_redis
+          property: connectionString
+
+  - type: redis
+    name: mowjo_redis
+    plan: free # or starter

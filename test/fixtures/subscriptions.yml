@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  customer: one
+  plan: MyString
+  price: 9.99
+  status: MyString
+  stripe_id: MyString
+  referral_credits: 9.99
+
+two:
+  customer: two
+  plan: MyString
+  price: 9.99
+  status: MyString
+  stripe_id: MyString
+  referral_credits: 9.99
