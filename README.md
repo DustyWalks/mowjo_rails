@@ -25,6 +25,23 @@ Automated subscription business OS for snow removal and lawn care.
     rake test:system
     ```
 
+## Deployment to Render
+
+1.  **Windows Users Note**:
+    The build script `bin/render-build.sh` needs to be executable. On Windows, `chmod` doesn't work. Use Git to set the permission:
+    ```bash
+    git update-index --chmod=+x bin/render-build.sh
+    git commit -m "Fix permission"
+    git push
+    ```
+
+2.  **Steps**:
+    - Push code to GitHub.
+    - Create a **Web Service** on Render.
+    - Connect your repo.
+    - Add Environment Variables (Stripe Keys, Gmail, etc).
+    - Deploy!
+
 ## Features
 - **Landing Page**: High-converting, single scroll.
 - **Client Dashboard**: Subscription status, weather alerts.

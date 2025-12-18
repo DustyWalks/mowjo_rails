@@ -24,5 +24,5 @@ Geocoder.configure(
   # }
   
   # Nominatim Usage Policy requires a custom User-Agent
-  http_headers: { "User-Agent" => "MowJo Application (admin@mowjo.com)" }
+  http_headers: { "User-Agent" => "MowJo Application (admin@walksandlawns.ca)" }
 )
